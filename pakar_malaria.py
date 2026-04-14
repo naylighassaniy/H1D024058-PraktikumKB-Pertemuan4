@@ -1,53 +1,52 @@
-# DATABASE PENYAKIT (Knowledge Base)
-knowledge_base = {
-    "tertiana": {"nyeri_otot", "muntah", "kejang"},
-    "quartana": {"nyeri_otot", "menggigil", "tidak_enak_badan"},
-    "tropika": {"keringat_dingin", "sakit_kepala", "mimisan", "mual"},
-    "pernisiosa": {"menggigil", "tidak_enak_badan", "demam", "mimisan", "mual"}
-}
+gejala_pasien = []
 
-# REPRESETASI FAKTA DINAMI
-# Meniru perilaku 'assertz' dan 'retract' di Prolog 
-gejala_pasien = set()
+def tanya_gejala(kode_gejala, teks_pertanyaan):
+    # Menampilkan pertanyaan (Simulasi predikat pertanyaan per satu di Prolog)
+    jawaban = input(f"{teks_pertanyaan} (y/t): ").lower()
 
-def tambah_gejala(gejala):
-    """Fungsi ini seperti assertz di Prolog"""
-    gejala_pasien.add(gejala)
-    print(f"Menambah fakta: {gejala}")
+    # Jika jawaban 'y', masukkan ke dalam list gejala (Simulasi assertz)
+    if jawaban == 'y':
+        gejala_pasien.append(kode_gejala)
 
-def hapus_gejala(gejala):
-    """Fungsi ini seperti retract di Prolog"""
-    gejala_pasien.discard(gejala)
-    print(f"Menghapus fakta: {gejala}")
+def jalankan_diagnosa():
+    print("\n--- Hasil Analisis Sistem ---")
 
-def diagnosa(nama_pasien):
-    """Mengecek apakah gejala pasien memenuhi syarat penyakit tertentu"""
-    ditemukan = False
-    for penyakit, syarat_gejala in knowledge_base.items():
-        # Mengecek apakah semua syarat_gejala ada di gejala_pasien
-        if syarat_gejala.issubset(gejala_pasien):
-            print(f"HASIL: {nama_pasien} terdeteksi mengidap Malaria {penyakit.capitalize()}.")
-            ditemukan = True
-    
-    if not ditemukan:
-        print(f"HASIL: {nama_pasien} belum terdeteksi penyakit tertentu.")
+    # Logika pencocokan
+    terdeteksi = False
 
-print("=== Simulasi Percobaan 2 ===")
+    # Check Malaria Tertiana
+    if "nyeri_otot" in gejala_pasien and "muntah" in gejala_pasien and "kejang" in gejala_pasien:
+        print(">> Anda terdeteksi: Malaria Tertiana")
+        terdeteksi = True
 
-# 1. Cek awal (Belum ada gejala)
-diagnosa("Steph")
+    # Check Malaria Quartana
+    if "nyeri_otot" in gejala_pasien and "menggigil" in gejala_pasien and "tidak_enak_badan" in gejala_pasien:
+        print(">> Anda terdeteksi: Malaria Quartana")
+        terdeteksi = True
 
-# 2. Tambah gejala (Simulasi Malaria Quartana)
-print("\n--- Input Gejala 1 ---")
-tambah_gejala("nyeri_otot")
-tambah_gejala("menggigil")
-tambah_gejala("tidak_enak_badan")
-diagnosa("Steph") # Output: Quartana
+    # Check Malaria Tropika
+    if "keringat_dingin" in gejala_pasien and "sakit_kepala" in gejala_pasien and "mimisan" in gejala_pasien and "mual" in gejala_pasien:
+        print(">> Anda terdeteksi: Malaria Tropika")
+        terdeteksi = True
 
-# 3. Hapus gejala dan ganti (Simulasi Malaria Pernisiosa)
-print("\n--- Update Gejala ---")
-hapus_gejala("nyeri_otot")
-tambah_gejala("demam")
-tambah_gejala("mimisan")
-tambah_gejala("mual")
-diagnosa("Steph") # Output: Pernisiosa
+    if not terdeteksi:
+        print(">> Tidak terdeteksi penyakit malaria berdasarkan gejala yang Anda alami.")
+
+def main():
+    print("=== SISTEM PAKAR DIAGNOSA MALARIA ===")
+    print("Jawablah pertanyaan berikut dengan 'y' untuk Ya atau 't' untuk Tidak.\n")
+
+    # Daftar pertanyaan yang akan diajukan (Simulasi predikat pertanyaan/1)
+    tanya_gejala("nyeri_otot", "Apakah Anda merasa nyeri otot?")
+    tanya_gejala("muntah", "Apakah Anda muntah-muntah?")
+    tanya_gejala("kejang", "Apakah Anda mengalami kejang-kejang?")
+    tanya_gejala("menggigil", "Apakah Anda sering menggigil?")
+    tanya_gejala("tidak_enak_badan", "Apakah Anda merasa tidak enak badan?")
+    tanya_gejala("demam", "Apakah Anda mengalami demam?")
+
+    # Jalankan diagnosa setelah semua pertanyaan dijawab
+    jalankan_diagnosa()
+
+# Menjalankan program
+if __name__ == "__main__":
+    main()
